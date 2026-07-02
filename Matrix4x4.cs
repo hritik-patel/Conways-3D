@@ -138,5 +138,11 @@ namespace Matrix
             }
             return result;
         }
+
+        // Operator overload for better readability in later code
+        public static Matrix4x4 operator *(Matrix4x4 a, Matrix4x4 b)
+        {
+            return Multiply(a, b);
+        }
     }
 }
