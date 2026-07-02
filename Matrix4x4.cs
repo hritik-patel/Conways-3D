@@ -86,5 +86,29 @@ namespace Matrix
             result.M[5] = c;
             return result;
         }
+
+        public static Matrix4x4 Perspective(
+            // Camera view cone width
+            float fovRadians,
+            // Width / Height of render window
+            float aspectRatio,
+            // Anything less than this depth gets clipped
+            float near,
+            // Anything larger than this depth gets clipped
+            float far
+        )
+        {
+            // Start with a 0 matrix
+            var result = new Matrix4x4();
+            float tanHalfFov = MathF.Tan(fovRadians / 2f);
+            result.M[0] = 1f / (aspectRatio * tanHalfFov);
+            result.M[5] = 1f / tanHalfFov;
+            result.M[10] = -(far + near) / (far - near);
+            result.M[11] = -(2f * far * near) / (far - near);
+            result.M[14] = -1f;
+            result.M[15] = 0f;
+
+            return result;
+        }
     }
 }
