@@ -1,5 +1,5 @@
 using System;
-using System.IO.Pipelines;
+using Vector3 = System.Numerics.Vector3; // Alias vector3 as System.Numerics contains a 4x4 matrix implementation
 
 namespace Matrix
 {
@@ -143,6 +143,21 @@ namespace Matrix
         public static Matrix4x4 operator *(Matrix4x4 a, Matrix4x4 b)
         {
             return Multiply(a, b);
+        }
+
+        // Transforms a point by the transformations the matrix represents
+        public Vector3 TransformPoint(Vector3 point)
+        {
+            float x = point.X;
+            float y = point.Y;
+            float z = point.Z;
+            float w = 1f;
+
+            float resultX = M[0] * x + M[1] * y + M[2] * z + M[3] * w;
+            float resultY = M[4] * x + M[5] * y + M[6] * z + M[7] * w;
+            float resultZ = M[8] * x + M[9] * y + M[10] * z + M[11] * w;
+
+            return new Vector3(resultX, resultY, resultZ);
         }
     }
 }
