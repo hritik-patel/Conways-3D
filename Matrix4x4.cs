@@ -87,6 +87,7 @@ namespace Matrix
             return result;
         }
 
+        // Perspective matrix, the final matrix applied to get 2D points
         public static Matrix4x4 Perspective(
             // Camera view cone width
             float fovRadians,
@@ -108,6 +109,33 @@ namespace Matrix
             result.M[14] = -1f;
             result.M[15] = 0f;
 
+            return result;
+        }
+
+        // Matrix multiplcation
+        public static Matrix4x4 Multiply(Matrix4x4 a, Matrix4x4 b)
+        {
+            var result = new Matrix4x4();
+            // Temp value for result matrix index
+            int p = 0;
+            // Go through each row
+            for (int i = 0; i < 4; i++)
+            {
+                // Go through each column
+                for (int j = 0; j < 4; j++)
+                {
+                    // Temp value to hold the sum of the products
+                    float sum = 0f;
+                    for (int k = 0; k < 4; k++)
+                    {
+                        sum += a.M[i * 4 + k] * b.M[j + k * 4];
+                    }
+                    // Store result
+                    result.M[p] = sum;
+                    // Increment index
+                    p++;
+                }
+            }
             return result;
         }
     }
