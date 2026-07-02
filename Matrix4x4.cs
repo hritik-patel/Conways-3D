@@ -14,7 +14,7 @@ namespace Matrix
             M = new float[16];
         }
 
-        // Idenity matrix: 1000, 0100, 0010, 0001
+        // Creates and returns a 4x4 idenity matrix: 1000, 0100, 0010, 0001
         public static Matrix4x4 Identity()
         {
             var result = new Matrix4x4();
@@ -25,14 +25,25 @@ namespace Matrix
             return result;
         }
 
+        // Creates and returns a translation matrix by x y z
         public static Matrix4x4 Translation(float x, float y, float z)
         {
-            throw new NotImplementedException();
+            var result = Identity();
+            result.M[3] = x;
+            result.M[7] = y;
+            result.M[11] = z;
+            return result;
         }
 
+        // Creates and returns a scale matrix with factors x y z
         public static Matrix4x4 Scale(float x, float y, float z)
         {
-            throw new NotImplementedException();
+            var result = new Matrix4x4();
+            result.M[0] = x;
+            result.M[5] = y;
+            result.M[10] = z;
+            result.M[15] = 1f;
+            return result;
         }
 
         public static Matrix4x4 RotationX(float angleRadians)
