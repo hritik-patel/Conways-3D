@@ -1,10 +1,11 @@
 using System;
+using System.IO.Pipelines;
 
 namespace Matrix
 {
     public struct Matrix4x4
     {
-        // Fields
+        // Field(s)
         public float[] M;
 
         // Constructor
@@ -14,7 +15,7 @@ namespace Matrix
             M = new float[16];
         }
 
-        // Creates and returns a 4x4 idenity matrix: 1000, 0100, 0010, 0001
+        // Returns a 4x4 idenity matrix: 1000, 0100, 0010, 0001
         public static Matrix4x4 Identity()
         {
             var result = new Matrix4x4();
@@ -25,7 +26,7 @@ namespace Matrix
             return result;
         }
 
-        // Creates and returns a translation matrix by x y z
+        // Returns a translation matrix by x y z
         public static Matrix4x4 Translation(float x, float y, float z)
         {
             var result = Identity();
@@ -35,7 +36,7 @@ namespace Matrix
             return result;
         }
 
-        // Creates and returns a scale matrix with factors x y z
+        // Returns a scale matrix with factors x y z
         public static Matrix4x4 Scale(float x, float y, float z)
         {
             var result = new Matrix4x4();
@@ -46,19 +47,44 @@ namespace Matrix
             return result;
         }
 
+        // Returns a rotation matrix rotated about the x axis
         public static Matrix4x4 RotationX(float angleRadians)
         {
-            throw new NotImplementedException();
+            var result = Identity();
+            float c = MathF.Cos(angleRadians);
+            float s = MathF.Sin(angleRadians);
+            result.M[5] = c;
+            result.M[6] = -s;
+            result.M[9] = s;
+            result.M[10] = c;
+            return result;
         }
 
+        // Returns a rotation matrix rotated about the y axis
         public static Matrix4x4 RotationY(float angleRadians)
         {
-            throw new NotImplementedException();
+            var result = Identity();
+            float c = MathF.Cos(angleRadians);
+            float s = MathF.Sin(angleRadians);
+            // Flipped pattern to maintain a consistant rotation direction
+            result.M[0] = c;
+            result.M[2] = s;
+            result.M[8] = -s;
+            result.M[10] = c;
+            return result;
         }
 
+        // Returns a rotation matrix rotated about the z axis
         public static Matrix4x4 RotationZ(float angleRadians)
         {
-            throw new NotImplementedException();
+            var result = Identity();
+            float c = MathF.Cos(angleRadians);
+            float s = MathF.Sin(angleRadians);
+            result.M[0] = c;
+            result.M[1] = -s;
+            result.M[4] = s;
+            result.M[5] = c;
+            return result;
         }
     }
 }
