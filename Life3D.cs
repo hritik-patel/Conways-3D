@@ -1,4 +1,4 @@
-namespace Life3D
+namespace Life
 {
     public class Life3D
     {
@@ -102,6 +102,8 @@ namespace Life3D
                     }
                 }
             }
+            // Overwrite the grid with the buffer
+            G = next;
         }
     }
 }
