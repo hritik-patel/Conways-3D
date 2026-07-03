@@ -34,47 +34,47 @@ public class Game1 : Game
         {
             new(new Vector3(-0.5f, -0.5f, -0.5f), Color.Red),
             new(new Vector3(0.5f, -0.5f, -0.5f), Color.Green),
-            new(new Vector3(0.5f, 0.5f, -0.5f), Color.Blue),
-            new(new Vector3(-0.5f, 0.5f, -0.5f), Color.Yellow),
+            new(new Vector3(0.5f, 0.5f, -0.5f), Color.Yellow),
+            new(new Vector3(-0.5f, 0.5f, -0.5f), Color.Blue),
             new(new Vector3(-0.5f, -0.5f, 0.5f), Color.Cyan),
             new(new Vector3(0.5f, -0.5f, 0.5f), Color.Magenta),
-            new(new Vector3(0.5f, 0.5f, 0.5f), Color.White),
-            new(new Vector3(-0.5f, 0.5f, 0.5f), Color.Black),
+            new(new Vector3(0.5f, 0.5f, 0.5f), Color.Black),
+            new(new Vector3(-0.5f, 0.5f, 0.5f), Color.White),
         };
 
         // Create triangles from the vertices, every 3 = one triangle, every 6 = one quad
         short[] indices = new short[]
         {
+            5,
+            4,
+            7,
+            5,
+            7,
+            6, // back face
             0,
             1,
             2,
             0,
             2,
-            3, // back face
-            4,
-            6,
-            5,
-            4,
-            7,
-            6, // front face
-            0,
+            3, // front face
             4,
             5,
-            0,
-            5,
-            1, // bottom face
+            1,
+            4,
+            1,
+            0, // bottom face
             3,
             2,
             6,
             3,
             6,
             7, // top face
+            4,
             0,
             3,
-            7,
-            0,
-            7,
-            4, // left face
+            4,
+            3,
+            7, // left face
             1,
             5,
             6,
@@ -129,10 +129,10 @@ public class Game1 : Game
         GraphicsDevice.DepthStencilState = DepthStencilState.Default;
 
         // Build transformation matrices
-        // Rotate the cube around the y axis per frame
-        var world = Matrix4x4.RotationY((float)gameTime.TotalGameTime.TotalSeconds);
-        // Move the camera backwards 3 units
-        var view = Matrix4x4.Translation(0, 0, -3f);
+        // Rotate the cube around the y axis per frame ((float)gameTime.TotalGameTime.TotalSeconds)
+        var world = Matrix4x4.RotationY(1f);
+        // Move the camera backwards 3.5 units
+        var view = Matrix4x4.Translation(0, 0, -3.5f);
         // Create a perspective projection, 60 degree FOV, window size aspect ratio, 0.1 near clipping plane, 100 far clipping plane
         var proj = Matrix4x4.Perspective(
             MathHelper.ToRadians(60f),
@@ -151,11 +151,10 @@ public class Game1 : Game
         // Set buffer so GPU uses correct indices
         GraphicsDevice.Indices = _indexBuffer;
 
-        //
         foreach (var pass in _bEffect.CurrentTechnique.Passes)
         {
             pass.Apply();
-            GraphicsDevice.DrawIndexedPrimitives(PrimitiveType.TriangleList, 0, 0, _triangleCount);
+            GraphicsDevice.DrawIndexedPrimitives(PrimitiveType.LineList, 0, 0, _triangleCount);
         }
 
         base.Draw(gameTime);
