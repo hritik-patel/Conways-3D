@@ -168,19 +168,20 @@ public class Game1 : Game
         GraphicsDevice.SetVertexBuffer(_vertexBuffer);
         // Set buffer so GPU uses correct indices
         GraphicsDevice.Indices = _indexBuffer;
-
+        // Loop through each cell in the grid
         for (int x = 0; x < _life.Width; x++)
         {
             for (int y = 0; y < _life.Height; y++)
             {
                 for (int z = 0; z < _life.Depth; z++)
                 {
+                    // Only alive cells get rendered
                     if (!_life.Get(x, y, z))
                         continue;
-
+                    // Create a translation matrix to move the unit cube to the correct position in the world based on the grid
                     var world = Matrix4x4.Translation(x, y, z);
                     _bEffect.World = world.ToXna();
-
+                    // Render the cube
                     foreach (var pass in _bEffect.CurrentTechnique.Passes)
                     {
                         pass.Apply();
