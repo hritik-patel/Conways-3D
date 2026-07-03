@@ -162,25 +162,25 @@ namespace Matrix
         }
 
         // Converter from my Matrix4x4 into a XNA matrix
-        public Microsoft.Xna.Framework.Matrix ToXna(Matrix4x4 x)
+        public Microsoft.Xna.Framework.Matrix ToXna()
         {
             return new Microsoft.Xna.Framework.Matrix(
-                x.M[0],
-                x.M[1],
-                x.M[2],
-                x.M[3],
-                x.M[4],
-                x.M[5],
-                x.M[6],
-                x.M[7],
-                x.M[8],
-                x.M[9],
-                x.M[10],
-                x.M[11],
-                x.M[12],
-                x.M[13],
-                x.M[14],
-                x.M[15]
+                M[0],
+                M[1],
+                M[2],
+                M[3],
+                M[4],
+                M[5],
+                M[6],
+                M[7],
+                M[8],
+                M[9],
+                M[10],
+                M[11],
+                M[12],
+                M[13],
+                M[14],
+                M[15]
             );
         }
     }
