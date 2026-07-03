@@ -1,5 +1,6 @@
 using System;
 using Vector3 = System.Numerics.Vector3; // Alias vector3 as System.Numerics contains a 4x4 matrix implementation
+using Vector4 = System.Numerics.Vector4;
 
 namespace Matrix
 {
@@ -158,6 +159,29 @@ namespace Matrix
             float resultZ = M[8] * x + M[9] * y + M[10] * z + M[11] * w;
 
             return new Vector3(resultX, resultY, resultZ);
+        }
+
+        // Converter from my Matrix4x4 into a XNA matrix
+        public Microsoft.Xna.Framework.Matrix ToXna(Matrix4x4 x)
+        {
+            return new Microsoft.Xna.Framework.Matrix(
+                x.M[0],
+                x.M[1],
+                x.M[2],
+                x.M[3],
+                x.M[4],
+                x.M[5],
+                x.M[6],
+                x.M[7],
+                x.M[8],
+                x.M[9],
+                x.M[10],
+                x.M[11],
+                x.M[12],
+                x.M[13],
+                x.M[14],
+                x.M[15]
+            );
         }
     }
 }
