@@ -32,14 +32,14 @@ public class Game1 : Game
         // Define the 8 corners of a unit cube + a colour, centered at origin
         VertexPositionColor[] verts = new VertexPositionColor[]
         {
-            new(new Vector3(-0.5f, -0.5f, -0.5f), Color.Red),
-            new(new Vector3(0.5f, -0.5f, -0.5f), Color.Green),
+            new(new Vector3(-0.5f, -0.5f, -0.5f), Color.Black),
+            new(new Vector3(0.5f, -0.5f, -0.5f), Color.Red),
             new(new Vector3(0.5f, 0.5f, -0.5f), Color.Yellow),
-            new(new Vector3(-0.5f, 0.5f, -0.5f), Color.Blue),
-            new(new Vector3(-0.5f, -0.5f, 0.5f), Color.Cyan),
+            new(new Vector3(-0.5f, 0.5f, -0.5f), Color.Green),
+            new(new Vector3(-0.5f, -0.5f, 0.5f), Color.Blue),
             new(new Vector3(0.5f, -0.5f, 0.5f), Color.Magenta),
-            new(new Vector3(0.5f, 0.5f, 0.5f), Color.Black),
-            new(new Vector3(-0.5f, 0.5f, 0.5f), Color.White),
+            new(new Vector3(0.5f, 0.5f, 0.5f), Color.White),
+            new(new Vector3(-0.5f, 0.5f, 0.5f), Color.Cyan),
         };
 
         // Create triangles from the vertices, every 3 = one triangle, every 6 = one quad
@@ -129,8 +129,8 @@ public class Game1 : Game
         GraphicsDevice.DepthStencilState = DepthStencilState.Default;
 
         // Build transformation matrices
-        // Rotate the cube around the y axis per frame ((float)gameTime.TotalGameTime.TotalSeconds)
-        var world = Matrix4x4.RotationY(1f);
+        // Rotate the cube around the y axis per frame
+        var world = Matrix4x4.RotationY((float)gameTime.TotalGameTime.TotalSeconds);
         // Move the camera backwards 3.5 units
         var view = Matrix4x4.Translation(0, 0, -3.5f);
         // Create a perspective projection, 60 degree FOV, window size aspect ratio, 0.1 near clipping plane, 100 far clipping plane
@@ -154,7 +154,7 @@ public class Game1 : Game
         foreach (var pass in _bEffect.CurrentTechnique.Passes)
         {
             pass.Apply();
-            GraphicsDevice.DrawIndexedPrimitives(PrimitiveType.LineList, 0, 0, _triangleCount);
+            GraphicsDevice.DrawIndexedPrimitives(PrimitiveType.TriangleList, 0, 0, _triangleCount);
         }
 
         base.Draw(gameTime);
