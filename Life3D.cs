@@ -16,6 +16,21 @@ namespace Life3D
             Depth = depth;
             G = new bool[width * height * depth];
         }
+
         // Functions
+        public int Index(int x, int y, int z)
+        {
+            return x + y * Width + z * Width * Height;
+        }
+
+        public bool Get(int x, int y, int z)
+        {
+            return G[Index(x, y, z)];
+        }
+
+        public void Set(int x, int y, int z, bool value)
+        {
+            G[Index(x, y, z)] = value;
+        }
     }
 }
